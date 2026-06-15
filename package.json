@@ -1,0 +1,48 @@
+{
+  "name": "chorus-google-photos",
+  "displayName": "Chorus",
+  "version": "1.0.0",
+  "description": "Apply Google Photos' own enhance, filter, crop, rotate, description and revert to every photo you select.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@plasmohq/storage": "^1.13.0",
+    "canvas-confetti": "^1.9.3",
+    "plasmo": "^0.90.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.6.4",
+    "@types/chrome": "^0.0.258",
+    "@types/node": "^20.11.5",
+    "@types/react": "18.2.48",
+    "@types/react-dom": "18.2.18",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "typescript": "5.3.3",
+    "vitest": "^1.6.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@swc/core",
+      "esbuild",
+      "lmdb",
+      "msgpackr-extract",
+      "sharp"
+    ]
+  },
+  "manifest": {
+    "name": "Chorus — Bulk Photo Editor for Google Photos",
+    "description": "Apply Google Photos' own enhance, filter, crop, rotate, description and revert to every photo you select. Open source.",
+    "permissions": ["storage", "activeTab", "debugger"],
+    "host_permissions": ["https://photos.google.com/*"]
+  }
+}

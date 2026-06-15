@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens. Custom properties inherit across the shadow boundary, so
+   setting [data-bulk-theme] on the wrapper themes the whole UI. Defaults are
+   dark so any element rendered before the attribute resolves still looks right. */
+:host,
+:root,
+[data-bulk-theme="dark"] {
+  --bulk-panel-bg: #292a2d;
+  --bulk-panel-surface: #35363a;
+  --bulk-panel-border: rgba(255, 255, 255, 0.08);
+  --bulk-panel-divider: rgba(255, 255, 255, 0.12);
+  --bulk-text-primary: #e8eaed;
+  --bulk-text-secondary: #9aa0a6;
+  --bulk-accent: 138 180 248;
+  --bulk-accent-dark: #202124;
+  --bulk-fill: 255 255 255;
+}
+
+[data-bulk-theme="light"] {
+  --bulk-panel-bg: #ffffff;
+  --bulk-panel-surface: #f1f3f4;
+  --bulk-panel-border: rgba(0, 0, 0, 0.10);
+  --bulk-panel-divider: rgba(0, 0, 0, 0.14);
+  --bulk-text-primary: #202124;
+  --bulk-text-secondary: #5f6368;
+  --bulk-accent: 26 115 232;
+  --bulk-accent-dark: #ffffff;
+  --bulk-fill: 60 64 67;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Google Sans", "Roboto", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}

@@ -17,7 +17,7 @@ export function DoneCard({ doneCount, actionName, onAddMore, onDismiss, celebrat
   useEffect(() => {
     if (!celebrate || confettiFiredRef.current) return
     confettiFiredRef.current = true
-    const colors = ["#8ab4f8", "#aecbfa", "#ffffff", "#4285f4"]
+    const colors = ["#0d9488", "#2dd4bf", "#fffcf5", "#0a0a0a"]
     const end = Date.now() + 1800
     let rafId: number
     const frame = () => {
@@ -37,19 +37,19 @@ export function DoneCard({ doneCount, actionName, onAddMore, onDismiss, celebrat
         left: "50%",
         transform: "translateX(-50%)",
         zIndex: 2147483647,
-        padding: "1.5px",
-        borderRadius: "100px",
-        background: "linear-gradient(135deg, #34A853, #4285F4)",
-        boxShadow: "0 0 18px 3px rgba(52,168,83,0.30)",
+        
+        border: "3px solid var(--bulk-line)", borderRadius: "3px",
+        
+        boxShadow: "5px 5px 0 0 var(--bulk-shadow)",
       }}
     >
       <div
-        className="flex items-center gap-3 px-3 py-2.5 bg-panel-bg"
-        style={{ borderRadius: "98px", minWidth: 280, maxWidth: 420 }}
+        className="flex items-center gap-3 px-3 py-2.5 bg-paper"
+        style={{ minWidth: 280, maxWidth: 420 }}
       >
         <div
           className="flex items-center justify-center shrink-0 text-white"
-          style={{ width: 40, height: 40, borderRadius: "50%", background: "#34A853", flexShrink: 0 }}
+          style={{ width: 40, height: 40, borderRadius: "2px", border: "3px solid var(--bulk-line)", background: "rgb(var(--bulk-accent))", color: "var(--bulk-accent-ink)", flexShrink: 0 }}
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -57,8 +57,8 @@ export function DoneCard({ doneCount, actionName, onAddMore, onDismiss, celebrat
         </div>
 
         <div className="flex-1 min-w-0">
-          <div className="text-[14px] font-semibold text-text-primary">All done!</div>
-          <div className="text-[12px] text-text-secondary">
+          <div className="text-[14px] font-semibold text-ink">All done!</div>
+          <div className="text-[12px] text-ink-soft">
             {doneCount} · {actionName}
           </div>
         </div>
@@ -67,16 +67,16 @@ export function DoneCard({ doneCount, actionName, onAddMore, onDismiss, celebrat
           <div
             aria-hidden="true"
             className="flex items-center justify-center shrink-0"
-            style={{ width: 32, height: 32, borderRadius: "50%", border: "2px solid #34A853" }}
+            style={{ width: 32, height: 32, borderRadius: "2px", border: "3px solid var(--bulk-line)" }}
           >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="#34A853" strokeWidth={2.5}>
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
           {onAddMore && (
             <button
               onClick={onAddMore}
-              className="flex items-center justify-center rounded-full hover:bg-fill/10 text-text-secondary hover:text-text-primary transition-colors"
+              className="flex items-center justify-center rounded hover:bg-sunken text-ink-soft hover:text-ink transition-colors"
               style={{ width: 32, height: 32 }}
               aria-label="Add another action"
             >
@@ -87,7 +87,7 @@ export function DoneCard({ doneCount, actionName, onAddMore, onDismiss, celebrat
           )}
           <button
             onClick={onDismiss}
-            className="flex items-center justify-center rounded-full hover:bg-fill/10 text-text-secondary hover:text-text-primary transition-colors"
+            className="flex items-center justify-center rounded hover:bg-sunken text-ink-soft hover:text-ink transition-colors"
             style={{ width: 32, height: 32 }}
             aria-label="Dismiss"
           >

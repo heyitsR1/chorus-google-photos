@@ -489,12 +489,15 @@ export default function BulkRoot() {
         lastCount = count
       }
 
-      if (count >= 2 && shareBtn) {
+      // Show from the first selected photo, not the second — the button stays
+      // put as the selection grows instead of popping into existence, and a
+      // one-photo batch is perfectly valid.
+      if (count >= 1 && shareBtn) {
         const mount = getOrCreateMountPoint(shareBtn)
         const urls = Array.from(acc)
         setGpState({ isSelectionMode: true, selectedCount: count, toolbarNode: shareBtn, photoUrls: urls })
         setMountNode(mount)
-      } else if (count >= 2 && !shareBtn) {
+      } else if (count >= 1 && !shareBtn) {
         setGpState({ isSelectionMode: false, selectedCount: count, toolbarNode: null, photoUrls: [] })
         setMountNode(null)
       } else {
@@ -690,20 +693,27 @@ function BulkButton({ isOpen, onClick, isCollecting }: { isOpen: boolean; onClic
         onMouseLeave={() => setHovered(false)}
         style={{
           display: "inline-flex", alignItems: "center", justifyContent: "center",
-          height: "36px", padding: "0 16px", borderRadius: "100px",
-          backgroundColor: isOpen || hovered ? "#669df6" : "#8ab4f8",
-          color: "#202124", fontSize: "14px", fontWeight: "500",
-          fontFamily: '"Google Sans", Roboto, "Noto Sans", sans-serif',
-          letterSpacing: "0.01em", border: "none",
+          height: "36px", padding: "0 16px", borderRadius: "3px",
+          // Deliberately not Material: solid ink border + hard offset shadow.
+          // Pressed state removes the shadow and shifts, so it reads as physical.
+          backgroundColor: hovered || isOpen ? "#0f766e" : "#0d9488",
+          color: "#ffffff",
+          fontSize: "12px", fontWeight: 800,
+          fontFamily: 'Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif',
+          textTransform: "uppercase", letterSpacing: "0.06em",
+          border: "3px solid #0a0a0a",
+          boxShadow: isOpen ? "none" : "3px 3px 0 0 #0a0a0a",
+          transform: isOpen ? "translate(3px, 3px)" : undefined,
           cursor: isCollecting ? "default" : "pointer",
           outline: "none", userSelect: "none",
-          transition: "background-color 100ms ease", flexShrink: 0,
+          transition: "background-color 80ms ease, transform 80ms ease, box-shadow 80ms ease",
+          flexShrink: 0,
           opacity: isCollecting ? 0.7 : 1,
         }}
-        aria-label="Bulk edit selected photos"
+        aria-label="Bulk edit photos"
         aria-expanded={isOpen}
       >
-        {isCollecting ? "···" : "Bulk"}
+        {isCollecting ? "···" : "Bulk Edit"}
       </button>
     </div>
   )

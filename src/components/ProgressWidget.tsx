@@ -155,11 +155,11 @@ const CircularProgress = ({ pct, isPaused }: { pct: number; isPaused: boolean })
         width="42" height="42" viewBox="0 0 42 42"
         style={{ transform: "rotate(-90deg)", position: "absolute", inset: 0 }}
       >
-        <circle cx="21" cy="21" r={RING_R} fill="none" stroke="var(--bulk-panel-divider)" strokeWidth="2.5" />
+        <circle cx="21" cy="21" r={RING_R} fill="none" stroke="var(--bulk-ink-soft)" strokeWidth="2.5" />
         <circle
           cx="21" cy="21" r={RING_R}
           fill="none"
-          stroke={isPaused ? "#9aa0a6" : "#8ab4f8"}
+          stroke={isPaused ? "var(--bulk-ink-soft)" : "rgb(var(--bulk-accent))"}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray={RING_CIRC}
@@ -169,7 +169,7 @@ const CircularProgress = ({ pct, isPaused }: { pct: number; isPaused: boolean })
       </svg>
       <span
         className="text-[10px] font-semibold tabular-nums"
-        style={{ color: isPaused ? "var(--bulk-text-secondary)" : "var(--bulk-text-primary)", position: "relative", zIndex: 1 }}
+        style={{ color: isPaused ? "var(--bulk-ink-soft)" : "var(--bulk-ink)", position: "relative", zIndex: 1 }}
       >
         {pct}%
       </span>
@@ -242,26 +242,22 @@ export function ProgressWidget({ state, onPause, onResume, onStop, onDismiss, on
         left: "50%",
         transform: "translateX(-50%)",
         zIndex: 2147483647,
-        padding: "1.5px",
-        borderRadius: "100px",
-        background: isPaused
-          ? "rgba(255,255,255,0.12)"
-          : "conic-gradient(from 0deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4)",
-        boxShadow: isPaused
-          ? "none"
-          : "0 0 16px 2px rgba(66,133,244,0.25)",
+        border: "3px solid var(--bulk-line)",
+        borderRadius: "3px",
+        boxShadow: "5px 5px 0 0 var(--bulk-shadow)",
+        opacity: isPaused ? 0.75 : 1,
       }}
     >
       <div
-        className="flex items-center gap-3 px-3 py-2.5 bg-panel-bg"
-        style={{ borderRadius: "98px", minWidth: 280, maxWidth: 420 }}
+        className="flex items-center gap-3 px-3 py-2.5 bg-paper"
+        style={{ minWidth: 280, maxWidth: 420 }}
       >
         {/* Action icon */}
         <div
           className="flex items-center justify-center shrink-0 text-white"
           style={{
-            width: 40, height: 40, borderRadius: "50%",
-            background: "#4285F4",
+            width: 40, height: 40, borderRadius: "2px", border: "3px solid var(--bulk-line)",
+            background: "rgb(var(--bulk-accent))", color: "var(--bulk-accent-ink)",
             flexShrink: 0,
           }}
         >
@@ -270,10 +266,10 @@ export function ProgressWidget({ state, onPause, onResume, onStop, onDismiss, on
 
         {/* Label */}
         <div className="flex-1 min-w-0">
-          <div className="text-[14px] font-semibold truncate text-text-primary">
+          <div className="text-[14px] font-semibold truncate text-ink">
             {isPaused ? "Paused" : actionName}
           </div>
-          <div className="text-[12px] tabular-nums text-text-secondary">
+          <div className="text-[12px] tabular-nums text-ink-soft">
             Photo {currentIndex + 1} of {totalPhotos}
           </div>
         </div>
@@ -283,7 +279,7 @@ export function ProgressWidget({ state, onPause, onResume, onStop, onDismiss, on
           <CircularProgress pct={displayPct} isPaused={isPaused} />
           <button
             onClick={isPaused ? onResume : onPause}
-            className="flex items-center justify-center rounded-full hover:bg-fill/10 text-text-secondary hover:text-text-primary transition-colors"
+            className="flex items-center justify-center rounded hover:bg-sunken text-ink-soft hover:text-ink transition-colors"
             style={{ width: 32, height: 32 }}
             aria-label={isPaused ? "Resume" : "Pause"}
           >
@@ -295,7 +291,7 @@ export function ProgressWidget({ state, onPause, onResume, onStop, onDismiss, on
           </button>
           <button
             onClick={onStop}
-            className="flex items-center justify-center rounded-full hover:bg-fill/10 text-text-secondary hover:text-text-primary transition-colors"
+            className="flex items-center justify-center rounded hover:bg-sunken text-ink-soft hover:text-ink transition-colors"
             style={{ width: 32, height: 32 }}
             aria-label="Stop"
           >

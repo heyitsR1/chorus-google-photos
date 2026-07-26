@@ -2,47 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens. Custom properties inherit across the shadow boundary, so
-   setting [data-bulk-theme] on the wrapper themes the whole UI. Defaults are
-   dark so any element rendered before the attribute resolves still looks right. */
+/* Neo-brutalist tokens. Deliberately NOT Google Material: paper surfaces,
+   solid ink borders, hard offset shadows, no blur, no gradients.
+   Custom properties inherit across the shadow boundary, so setting
+   [data-bulk-theme] on the wrapper themes the whole UI. */
 :host,
 :root,
-[data-bulk-theme="dark"] {
-  --bulk-panel-bg: #292a2d;
-  --bulk-panel-surface: #35363a;
-  --bulk-panel-border: rgba(255, 255, 255, 0.08);
-  --bulk-panel-divider: rgba(255, 255, 255, 0.12);
-  --bulk-text-primary: #e8eaed;
-  --bulk-text-secondary: #9aa0a6;
-  --bulk-accent: 138 180 248;
-  --bulk-accent-dark: #202124;
-  --bulk-fill: 255 255 255;
+[data-bulk-theme="light"] {
+  --bulk-paper: #fffcf5;
+  --bulk-surface: #ffffff;
+  --bulk-sunken: #f5f1e8;
+  --bulk-ink: #0a0a0a;
+  --bulk-ink-soft: #57534e;
+  --bulk-line: #0a0a0a;
+  --bulk-shadow: #0a0a0a;
+  --bulk-accent: 13 148 136;
+  --bulk-accent-ink: #ffffff;
+  --bulk-warn: 217 119 6;
 }
 
-[data-bulk-theme="light"] {
-  --bulk-panel-bg: #ffffff;
-  --bulk-panel-surface: #f1f3f4;
-  --bulk-panel-border: rgba(0, 0, 0, 0.10);
-  --bulk-panel-divider: rgba(0, 0, 0, 0.14);
-  --bulk-text-primary: #202124;
-  --bulk-text-secondary: #5f6368;
-  --bulk-accent: 26 115 232;
-  --bulk-accent-dark: #ffffff;
-  --bulk-fill: 60 64 67;
+[data-bulk-theme="dark"] {
+  --bulk-paper: #1c1917;
+  --bulk-surface: #272320;
+  --bulk-sunken: #14110f;
+  --bulk-ink: #faf9f6;
+  --bulk-ink-soft: #a8a29e;
+  --bulk-line: #faf9f6;
+  --bulk-shadow: #000000;
+  --bulk-accent: 45 212 191;
+  --bulk-accent-ink: #0a0a0a;
+  --bulk-warn: 251 191 36;
 }
 
 * {
   box-sizing: border-box;
-  font-family: "Google Sans", "Roboto", sans-serif;
+  font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+/* Chunky uppercase labels are the signature of the style — define once. */
+.bulk-label {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bulk-sunken);
+  border-left: 2px solid var(--bulk-line);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 2px;
+  background: var(--bulk-ink);
+  border: 2px solid var(--bulk-sunken);
 }

@@ -4,31 +4,36 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        panel: {
-          bg: "var(--bulk-panel-bg)",
-          surface: "var(--bulk-panel-surface)",
-          border: "var(--bulk-panel-border)",
-          divider: "var(--bulk-panel-divider)"
+        paper: "var(--bulk-paper)",
+        surface: "var(--bulk-surface)",
+        sunken: "var(--bulk-sunken)",
+        ink: {
+          DEFAULT: "var(--bulk-ink)",
+          soft: "var(--bulk-ink-soft)"
         },
-        text: {
-          primary: "var(--bulk-text-primary)",
-          secondary: "var(--bulk-text-secondary)"
-        },
+        line: "var(--bulk-line)",
         accent: {
           DEFAULT: "rgb(var(--bulk-accent) / <alpha-value>)",
-          dark: "var(--bulk-accent-dark)"
+          ink: "var(--bulk-accent-ink)"
         },
-        // Theme-aware overlay fill (white on dark, black on light).
-        fill: "rgb(var(--bulk-fill) / <alpha-value>)"
-      },
-      fontFamily: {
-        google: ['"Google Sans"', '"Roboto"', "sans-serif"]
+        warn: "rgb(var(--bulk-warn) / <alpha-value>)"
       },
       borderRadius: {
-        pill: "100px"
+        // Neo-brutalism is square. A hair of rounding only, so it doesn't
+        // read as a rendering bug.
+        sm: "2px",
+        DEFAULT: "3px"
+      },
+      boxShadow: {
+        // Hard offset shadows — no blur, no spread, no alpha.
+        brut: "4px 4px 0 0 var(--bulk-shadow)",
+        "brut-lg": "6px 6px 0 0 var(--bulk-shadow)",
+        "brut-sm": "2px 2px 0 0 var(--bulk-shadow)"
+      },
+      borderWidth: {
+        3: "3px"
       }
     }
   },
   plugins: []
 }
-

@@ -9,10 +9,12 @@ const s = {
   strokeLinejoin: "miter" as const,
 }
 
+// A big four-point spark with a small one trailing it — reads as "enhance"
+// at 23px far better than a plus sign with a dot next to it.
 export const IconEnhance = () => (
   <svg viewBox="0 0 24 24" {...s}>
-    <path d="M12 3v6M12 15v6M3 12h6M15 12h6" />
-    <path d="M18 4l1.5 2.5L22 8l-2.5 1.5L18 12l-1.5-2.5L14 8l2.5-1.5z" />
+    <path d="M10 2.5l2.2 5.3 5.3 2.2-5.3 2.2-2.2 5.3-2.2-5.3L2.5 10l5.3-2.2z" />
+    <path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" />
   </svg>
 )
 
@@ -43,12 +45,13 @@ export const IconDescription = () => (
 )
 
 // Deliberately not another circular arrow — Rotate already owns that shape.
-// A stack rewinding to a marked original reads differently at 23px.
+// An arrow travelling back to a hard stop line reads as "undo to original"
+// and stays legible at 23px.
 export const IconRevert = () => (
   <svg viewBox="0 0 24 24" {...s}>
-    <path d="M3 6h11M3 12h11M3 18h11" />
-    <path d="M21 4v16" />
-    <path d="M21 12l-4-4M21 12l-4 4" />
+    <path d="M3 4v16" />
+    <path d="M21 12H7" />
+    <path d="M12 7l-5 5 5 5" />
   </svg>
 )
 

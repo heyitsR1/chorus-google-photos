@@ -492,13 +492,26 @@ export default function BulkRoot() {
       // Show from the first selected photo, not the second — the button stays
       // put as the selection grows instead of popping into existence, and a
       // one-photo batch is perfectly valid.
+      // detect() runs on every DOM mutation, and mounting our own button is
+      // itself a mutation. Returning a fresh state object unconditionally
+      // makes that a feedback loop, so only commit when something changed.
+      const applyState = (next: GooglePhotosState) =>
+        setGpState((prev) =>
+          prev.isSelectionMode === next.isSelectionMode &&
+          prev.selectedCount === next.selectedCount &&
+          prev.toolbarNode === next.toolbarNode &&
+          prev.photoUrls.length === next.photoUrls.length
+            ? prev
+            : next
+        )
+
       if (count >= 1 && shareBtn) {
         const mount = getOrCreateMountPoint(shareBtn)
         const urls = Array.from(acc)
-        setGpState({ isSelectionMode: true, selectedCount: count, toolbarNode: shareBtn, photoUrls: urls })
-        setMountNode(mount)
+        applyState({ isSelectionMode: true, selectedCount: count, toolbarNode: shareBtn, photoUrls: urls })
+        setMountNode((prev) => (prev === mount ? prev : mount))
       } else if (count >= 1 && !shareBtn) {
-        setGpState({ isSelectionMode: false, selectedCount: count, toolbarNode: null, photoUrls: [] })
+        applyState({ isSelectionMode: false, selectedCount: count, toolbarNode: null, photoUrls: [] })
         setMountNode(null)
       } else {
         document.getElementById(MOUNT_ID)?.remove()
@@ -506,7 +519,7 @@ export default function BulkRoot() {
           acc.clear()
           collectionDoneRef.current = false
         }
-        setGpState({ isSelectionMode: false, selectedCount: count, toolbarNode: null, photoUrls: [] })
+        applyState({ isSelectionMode: false, selectedCount: count, toolbarNode: null, photoUrls: [] })
         setMountNode(null)
         if (count === 0) setPanelOpen(false)
       }
@@ -641,6 +654,10 @@ function BulkButton({ isOpen, onClick, isCollecting }: { isOpen: boolean; onClic
   const [hovered, setHovered] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [offsetY, setOffsetY] = useState(0)
+  // Hard stop for the align loop. Measuring ourselves against a sibling can
+  // oscillate by a pixel on some layouts; without a cap that becomes an
+  // infinite setState loop (React #185) that takes the whole tree down.
+  const alignPasses = useRef(0)
 
   // The toolbar may or may not be a flex container. alignSelf covers the flex
   // case. For non-flex, measure a real sibling and apply translateY to align
@@ -651,10 +668,15 @@ function BulkButton({ isOpen, onClick, isCollecting }: { isOpen: boolean; onClic
     const wrapper = wrapperRef.current
     if (!wrapper) return
     const align = () => {
+      if (alignPasses.current > 20) return
       const row = document.getElementById(MOUNT_ID)?.parentElement
-      const sibling = row?.querySelector<HTMLElement>(
-        'button:not([aria-label="Bulk edit selected photos"])'
-      )
+      // Exclude our own button by containment, not by aria-label — a label
+      // rename must never silently turn this into "measure against myself".
+      const sibling = row
+        ? Array.from(row.querySelectorAll<HTMLElement>("button")).find(
+            (b) => !wrapper.contains(b)
+          )
+        : undefined
       if (!sibling) return
       const sibRect = sibling.getBoundingClientRect()
       const ownRect = wrapper.getBoundingClientRect()
@@ -662,7 +684,11 @@ function BulkButton({ isOpen, onClick, isCollecting }: { isOpen: boolean; onClic
       const sibCenter = sibRect.top + sibRect.height / 2
       const ownCenter = ownRect.top + ownRect.height / 2 - offsetY
       const delta = Math.round(sibCenter - ownCenter)
-      if (delta !== offsetY) setOffsetY(delta)
+      // Ignore sub-2px churn; only a real misalignment is worth a re-render.
+      if (Math.abs(delta - offsetY) > 1) {
+        alignPasses.current += 1
+        setOffsetY(delta)
+      }
     }
     align()
     const t1 = setTimeout(align, 100)

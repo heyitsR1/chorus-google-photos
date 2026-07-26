@@ -42,7 +42,7 @@ const SettingsIcon = () => (
 
 
 const REPO_URL = "https://github.com/heyitsR1/chorus-google-photos"
-const SUPPORT_URL = `${REPO_URL}#support-the-project`
+const SUPPORT_URL = "https://buymemomo.com/aarohan"
 
 const LINKS: { label: string; href: string; icon: React.ReactNode }[] = [
   {

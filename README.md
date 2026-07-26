@@ -97,8 +97,9 @@ so we can talk through the approach.
 
 ## Support the project
 
-Chorus is free and always will be. If it saved you an afternoon, a coffee is
-appreciated — but never required. _(sponsor link TBD)_
+Chorus is free and always will be — nothing is gated, and nothing ever will be.
+If it saved you an afternoon of clicking, you can
+[buy me a momo](https://buymemomo.com/aarohan). Entirely optional.
 
 ---
 
